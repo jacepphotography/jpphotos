@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jace Pearson Photography | NYC &amp; Long Island</title>
+  <meta name="description" content="Portraits, graduations, birthdays, private events and album cover photography across NYC, Queens and Long Island." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -15,100 +16,22 @@
       --text: #f3f3f1;
       --muted: #9a9a9e;
       --accent: #d4b886;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --max: 1320px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 300;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-
-    /* Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(11, 11, 12, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 1.15rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .brand {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.55rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .brand span {
-      color: var(--accent);
-    }
-
-    nav {
-      display: flex;
-      gap: 2rem;
-      align-items: center;
-    }
-
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.82rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      transition: color 0.2s ease;
-    }
-
-    nav a:hover {
-      color: var(--text);
-    }
-
-    .nav-cta {
-      border: 1px solid var(--accent);
-      color: var(--accent) !important;
-      padding: 0.45rem 1rem;
-      border-radius: 2px;
-    }
-
-    .nav-cta:hover {
-      background: var(--accent);
-      color: var(--bg) !important;
-    }
-
-    /* Hero */
-    .hero {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 5.5rem 2rem 3.5rem;
-      text-align: center;
-    }
+    body.lb-open { overflow: hidden; }
+    img { display: block; max-width: 100%; }
 
     .eyebrow {
       color: var(--accent);
@@ -118,44 +41,174 @@
       margin-bottom: 1rem;
     }
 
-    .hero h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.4rem, 5vw, 3.8rem);
-      font-weight: 500;
-      line-height: 1.12;
-      margin-bottom: 1.25rem;
+    /* ---------- Header ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 11, 12, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto 2rem;
-      font-size: 1.02rem;
-    }
-
-    /* Filter Tabs */
-    .filters {
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1.15rem 2rem;
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 0.65rem;
-      padding: 0 1.5rem 2.25rem;
+      gap: 1rem;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    nav { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+    nav a:hover { color: var(--text); }
+    .nav-cta {
+      border: 1px solid var(--accent);
+      color: var(--accent) !important;
+      padding: 0.45rem 1rem;
+      border-radius: 2px;
+    }
+    .nav-cta:hover { background: var(--accent); color: var(--bg) !important; }
+
+    /* ---------- Hero (split: copy + image collage) ---------- */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 5rem 2rem 5.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 5vw, 4.1rem);
+      font-weight: 500;
+      line-height: 1.08;
+      margin-bottom: 1.4rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); font-weight: 400; }
+    .hero p { color: var(--muted); max-width: 480px; margin-bottom: 2.25rem; font-size: 1.02rem; }
+    .hero-actions { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      padding: 0.95rem 2rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: opacity 0.2s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .link-line {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 3px;
     }
 
+    /* Collage: one tall main frame + two smaller offset frames */
+    .hero-collage {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 1rem;
+      height: min(68vh, 620px);
+      min-height: 420px;
+    }
+    .hero-collage .frame:first-child { grid-row: 1 / 3; }
+    .hero-collage .frame:nth-child(2) { margin-top: 2.5rem; }
+    .hero-collage .frame:nth-child(3) { margin-bottom: 2.5rem; }
+    .hero-collage.count-1 { grid-template-columns: 1fr; }
+    .hero-collage.count-2 .frame:nth-child(2) { grid-row: 1 / 3; margin: 3rem 0; }
+
+    /* Shared image frame: fixed shape, cropped with cover, fades in */
+    .frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+    }
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .frame img.loaded { opacity: 1; }
+    .frame:hover img.loaded { transform: scale(1.03); }
+
+    /* ---------- Portfolio ---------- */
+    .portfolio {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .portfolio-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .portfolio-head h2,
+    .section-head h2,
+    .about-copy h2 {
+      font-family: var(--serif);
+      font-size: 2.3rem;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.65rem; }
     .filter-btn {
       background: transparent;
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 0.55rem 1.25rem;
+      padding: 0.55rem 1.15rem;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
       border-radius: 2px;
       transition: all 0.2s ease;
     }
-
+    .filter-btn .count { color: var(--accent); margin-left: 0.4rem; font-size: 0.72rem; }
     .filter-btn:hover,
     .filter-btn.active {
       border-color: var(--accent);
@@ -163,199 +216,150 @@
       background: rgba(212, 184, 134, 0.08);
     }
 
-    /* Masonry Gallery */
-    .gallery-wrap {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 0 2rem 5rem;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.25rem;
-      align-items: start;
-    }
-
+    /* True masonry: each photo keeps its natural shape, nothing gets cropped */
+    .gallery { columns: 3 300px; column-gap: 1.25rem; }
     .photo-card {
+      break-inside: avoid;
+      margin-bottom: 1.25rem;
       position: relative;
       overflow: hidden;
       border-radius: 3px;
       background: var(--surface);
       cursor: zoom-in;
+      animation: rise 0.5s ease both;
     }
-
-    .photo-card.hidden {
-      display: none;
-    }
-
     .photo-card img {
       width: 100%;
-      display: block;
-      transition: transform 0.45s ease, opacity 0.3s ease;
+      height: auto;
+      min-height: 220px;
+      opacity: 0;
+      transition: opacity 0.6s ease, transform 0.45s ease;
     }
-
-    .photo-card:hover img {
-      transform: scale(1.025);
-      opacity: 0.9;
-    }
+    .photo-card img.loaded { opacity: 1; min-height: 0; }
+    .photo-card:hover img.loaded { transform: scale(1.025); }
 
     .photo-caption {
       position: absolute;
       inset: auto 0 0 0;
-      padding: 2rem 1rem 0.85rem;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent);
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text);
+      padding: 2.5rem 1.1rem 0.95rem;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
       opacity: 0;
-      transition: opacity 0.25s ease;
+      transform: translateY(6px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .photo-caption strong {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+    .photo-caption small {
+      color: var(--accent);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .photo-card:hover .photo-caption,
+    .photo-card:focus-visible .photo-caption { opacity: 1; transform: none; }
+    .photo-card:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+
+    .empty-note { color: var(--muted); text-align: center; padding: 3rem 0; display: none; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
     }
 
-    .photo-card:hover .photo-caption {
-      opacity: 1;
-    }
-
-    /* Section Shared */
+    /* ---------- Sections ---------- */
     section.block {
-      max-width: 1320px;
+      max-width: var(--max);
       margin: 0 auto;
       padding: 5rem 2rem;
       border-top: 1px solid var(--border);
     }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 3.25rem; }
+    .section-head h2 { margin-bottom: 0.6rem; }
+    .section-head p { color: var(--muted); font-size: 0.96rem; }
 
-    .section-head {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 3.25rem;
-    }
-
-    .section-head h2 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2.3rem;
-      font-weight: 500;
-      margin-bottom: 0.6rem;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    /* Services Grid */
+    /* Services: each card leads with a cover photo from its category */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 1.5rem;
     }
-
     .service-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 2.25rem 2rem;
       border-radius: 3px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      overflow: hidden;
     }
-
+    .service-card .frame {
+      aspect-ratio: 4 / 3;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+    }
+    .service-body {
+      padding: 2rem 2rem 2.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
     .service-card h3 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: var(--serif);
       font-size: 1.6rem;
       font-weight: 600;
       margin-bottom: 0.5rem;
     }
-
     .service-tag {
       color: var(--accent);
       font-size: 0.78rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 1.1rem;
+      margin-bottom: 0.6rem;
       display: block;
     }
-
     .service-card ul {
       list-style: none;
       color: var(--muted);
       font-size: 0.92rem;
       margin-bottom: 1.75rem;
+      flex: 1;
     }
-
-    .service-card li {
-      padding: 0.35rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-    }
-
-    .service-card a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      border-bottom: 1px solid var(--accent);
-      align-self: flex-start;
-      padding-bottom: 3px;
-    }
+    .service-card li { padding: 0.35rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
+    .service-card .link-line { align-self: flex-start; }
 
     /* About */
     .about-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 3rem;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
       align-items: center;
     }
-
-    .about-image {
-      aspect-ratio: 4 / 5;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      overflow: hidden;
+    .about-image { aspect-ratio: 4 / 5; cursor: default; }
+    .about-copy h2 { margin-bottom: 1rem; }
+    .about-copy p { color: var(--muted); margin-bottom: 1.1rem; max-width: 560px; }
+    .about-areas {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
     }
-
-    .about-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .about-copy h2 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2.3rem;
-      font-weight: 500;
-      margin-bottom: 1rem;
-    }
-
-    .about-copy p {
-      color: var(--muted);
-      margin-bottom: 1.1rem;
-    }
+    .about-areas div { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .about-areas strong { display: block; font-family: var(--serif); font-size: 1.5rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text); }
 
     /* Booking Form */
-    .contact-wrap {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    form {
-      display: grid;
-      gap: 1.15rem;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.15rem;
-    }
-
-    @media (max-width: 600px) {
-      .form-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    .contact-wrap { max-width: 680px; margin: 0 auto; }
+    form { display: grid; gap: 1.15rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; }
     label {
       display: block;
       font-size: 0.76rem;
@@ -364,7 +368,6 @@
       color: var(--muted);
       margin-bottom: 0.45rem;
     }
-
     input, select, textarea {
       width: 100%;
       background: var(--surface);
@@ -375,30 +378,8 @@
       font-size: 0.95rem;
       border-radius: 2px;
     }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .submit-btn {
-      background: var(--accent);
-      color: var(--bg);
-      border: none;
-      padding: 0.95rem 2rem;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      border-radius: 2px;
-      transition: opacity 0.2s ease;
-    }
-
-    .submit-btn:hover {
-      opacity: 0.9;
-    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    input[type="date"] { color-scheme: dark; }
 
     footer {
       border-top: 1px solid var(--border);
@@ -408,25 +389,40 @@
       font-size: 0.84rem;
     }
 
-    /* Lightbox */
+    /* ---------- Lightbox ---------- */
     #lightbox {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(5, 5, 6, 0.95);
+      background: rgba(5, 5, 6, 0.96);
       z-index: 1000;
       justify-content: center;
       align-items: center;
-      padding: 2rem;
+      padding: 4.5rem 5rem;
     }
-
-    #lightbox img {
-      max-width: 90vw;
-      max-height: 86vh;
+    #lightbox.open { display: flex; }
+    #lightbox figure { display: flex; flex-direction: column; align-items: center; gap: 1rem; max-width: 100%; }
+    #lb-img {
+      max-width: min(90vw, 1400px);
+      max-height: 78vh;
+      width: auto;
+      height: auto;
       border-radius: 3px;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+      transition: opacity 0.25s ease;
     }
-
+    #lb-img.swapping { opacity: 0; }
+    #lightbox figcaption {
+      display: flex;
+      gap: 1.25rem;
+      align-items: baseline;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    #lb-caption { font-family: var(--serif); font-size: 1.2rem; letter-spacing: 0; text-transform: none; color: var(--text); }
+    #lb-counter { color: var(--accent); }
     .lb-btn {
       position: fixed;
       background: rgba(20, 20, 22, 0.8);
@@ -437,11 +433,37 @@
       font-size: 1.2rem;
       cursor: pointer;
       border-radius: 50%;
+      transition: border-color 0.2s ease;
     }
-
+    .lb-btn:hover { border-color: var(--accent); }
     #lb-close { top: 1.5rem; right: 1.5rem; }
     #lb-prev { left: 1.5rem; top: 50%; transform: translateY(-50%); }
     #lb-next { right: 1.5rem; top: 50%; transform: translateY(-50%); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 3rem; padding-top: 3.5rem; text-align: center; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-collage { height: 480px; min-height: 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-image { max-width: 460px; }
+      .portfolio-head { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 600px) {
+      .nav-inner { justify-content: center; }
+      nav { gap: 1.1rem; justify-content: center; }
+      .hero-collage { height: 380px; }
+      .form-row { grid-template-columns: 1fr; }
+      #lightbox { padding: 4rem 0.75rem 5.5rem; }
+      #lb-prev, #lb-next { top: auto; bottom: 1.25rem; transform: none; }
+      #lb-prev { left: calc(50% - 56px); }
+      #lb-next { right: calc(50% - 56px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
@@ -458,42 +480,34 @@
     </div>
   </header>
 
+  <!-- Hero -->
   <section class="hero">
-    <div class="eyebrow">NYC &bull; Queens &bull; Long Island</div>
-    <h1>Portraits, Events &amp; Visual Storytelling</h1>
-    <p>Clean, intentional photography for portraits, milestone celebrations, and artists building their next release.</p>
-  </section>
-
-  <!-- Category Filters -->
-  <div id="work" class="filters">
-    <button class="filter-btn active" data-filter="all">All Work</button>
-    <button class="filter-btn" data-filter="portraits">Portraits</button>
-    <button class="filter-btn" data-filter="events">Events &amp; Birthdays</button>
-    <button class="filter-btn" data-filter="album">Album Covers &amp; Editorial</button>
-  </div>
-
-  <!-- Portfolio Grid -->
-  <div class="gallery-wrap">
-    <div class="gallery" id="gallery">
-      <div class="photo-card" data-category="portraits">
-        <img src="images/grad-portrait-01.jpg" alt="Graduation portrait session with cap and stole" loading="lazy" />
-        <div class="photo-caption">Graduation Portrait</div>
-        <!-- NEW PORTRAIT 2 -->
-      <div class="photo-card" data-category="portraits">
-        <img src="images/portrait-02.jpg" alt="Outdoor natural light portrait" loading="lazy" />
-        <div class="photo-caption">Portrait Session</div>
-      </div>
-      </div>
-      <div class="photo-card" data-category="album">
-        <img src="images/album-studio-01.jpg" alt="Recording artist in studio with prism lighting and headphones" loading="lazy" />
-        <div class="photo-caption">Album Cover &amp; Artist Session</div>
-      </div>
-      <div class="photo-card" data-category="events">
-        <img src="images/event-embrace-01.jpg" alt="Joyful embrace during evening celebration" loading="lazy" />
-        <div class="photo-caption">Milestone Event</div>
+    <div class="hero-copy">
+      <div class="eyebrow">NYC &bull; Queens &bull; Long Island</div>
+      <h1>Portraits, Events &amp; <em>Visual Storytelling</em></h1>
+      <p>Clean, intentional photography for portraits, milestone celebrations, and artists building their next release.</p>
+      <div class="hero-actions">
+        <a href="#book" class="btn">Book a Session</a>
+        <a href="#work" class="link-line">View Portfolio</a>
       </div>
     </div>
-  </div>
+    <!-- Filled automatically from photos marked featured: true -->
+    <div class="hero-collage" id="hero-collage"></div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="work" class="portfolio">
+    <div class="portfolio-head">
+      <div>
+        <div class="eyebrow">Selected Work</div>
+        <h2>Portfolio</h2>
+      </div>
+      <!-- Filter buttons are built automatically from CATEGORIES below -->
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="gallery" id="gallery"></div>
+    <p class="empty-note" id="empty-note">New work in this category is coming soon.</p>
+  </section>
 
   <!-- Services -->
   <section id="services" class="block">
@@ -503,7 +517,9 @@
     </div>
     <div class="services-grid">
       <div class="service-card">
-        <div>
+        <!-- Cover photo pulled from the matching category -->
+        <div class="frame service-cover" data-category="portraits"></div>
+        <div class="service-body">
           <span class="service-tag">On-Location</span>
           <h3>Portraits &amp; Graduations</h3>
           <ul>
@@ -512,12 +528,13 @@
             <li>25+ professionally retouched high-res images</li>
             <li>5–7 day gallery turnaround</li>
           </ul>
+          <a href="#book" class="link-line" data-service="Portraits">Request Availability</a>
         </div>
-        <a href="#book">Request Availability</a>
       </div>
 
       <div class="service-card">
-        <div>
+        <div class="frame service-cover" data-category="events"></div>
+        <div class="service-body">
           <span class="service-tag">Live Coverage</span>
           <h3>Birthdays &amp; Private Events</h3>
           <ul>
@@ -526,12 +543,13 @@
             <li>Full curated gallery of edited highlights</li>
             <li>Optional highlight reel video add-on</li>
           </ul>
+          <a href="#book" class="link-line" data-service="Birthday / Private Event">Request Availability</a>
         </div>
-        <a href="#book">Request Availability</a>
       </div>
 
       <div class="service-card">
-        <div>
+        <div class="frame service-cover" data-category="album"></div>
+        <div class="service-body">
           <span class="service-tag">Creative Direction</span>
           <h3>Album Covers &amp; Press</h3>
           <ul>
@@ -540,8 +558,8 @@
             <li>Square cover-ready masters + vertical press crops</li>
             <li>Fast turnaround for release schedules</li>
           </ul>
+          <a href="#book" class="link-line" data-service="Album Cover / Artist Press">Request Availability</a>
         </div>
-        <a href="#book">Request Availability</a>
       </div>
     </div>
   </section>
@@ -549,14 +567,19 @@
   <!-- About -->
   <section id="about" class="block">
     <div class="about-grid">
-      <div class="about-image">
-        <img src="images/about-jace.jpg" alt="Jace Pearson portrait" />
+      <div class="frame about-image">
+        <img src="images/about-jace.jpg" alt="Jace Pearson portrait" loading="lazy" />
       </div>
       <div class="about-copy">
         <div class="eyebrow">Behind the Lens</div>
         <h2>Jace Pearson</h2>
         <p>Based in Queens and working across New York City and Long Island, I focus on crisp lighting, natural expressions, and imagery that feels timeless rather than over-processed.</p>
         <p>Whether you are booking a portrait session, hosting a private event, or preparing visuals for an upcoming music release, every shoot is planned around your location, lighting, and creative goals.</p>
+        <div class="about-areas">
+          <div><strong>Portraits</strong>Graduations &amp; Personal</div>
+          <div><strong>Events</strong>Birthdays &amp; Private</div>
+          <div><strong>Artists</strong>Covers &amp; Press</div>
+        </div>
       </div>
     </div>
   </section>
@@ -568,7 +591,7 @@
       <p>Share a few details about your date and vision, and I will follow up within 24 hours.</p>
     </div>
     <div class="contact-wrap">
-      <form id="inquiry-form" onsubmit="handleFormSubmit(event)">
+      <form id="inquiry-form">
         <div class="form-row">
           <div>
             <label for="name">Full Name</label>
@@ -598,7 +621,7 @@
           <label for="details">Location &amp; Vision</label>
           <textarea id="details" name="details" rows="4" required placeholder="Tell me about the location, vibe, or event timing..."></textarea>
         </div>
-        <button type="submit" class="submit-btn">Send Inquiry</button>
+        <button type="submit" class="btn">Send Inquiry</button>
       </form>
     </div>
   </section>
@@ -608,88 +631,241 @@
   </footer>
 
   <!-- Lightbox -->
-  <div id="lightbox">
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <button class="lb-btn" id="lb-close" aria-label="Close">&times;</button>
     <button class="lb-btn" id="lb-prev" aria-label="Previous">&#8249;</button>
-    <img id="lb-img" src="" alt="Expanded portfolio image" />
+    <figure>
+      <img id="lb-img" src="" alt="" />
+      <figcaption><span id="lb-caption"></span><span id="lb-counter"></span></figcaption>
+    </figure>
     <button class="lb-btn" id="lb-next" aria-label="Next">&#8250;</button>
   </div>
 
   <script>
-    // Category Filtering
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.photo-card');
+    /* =====================================================================
+       PHOTO MANAGER — the only place you need to edit to add/remove photos.
 
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
+       To add a photo: drop the file in /images and add one line below.
+         src       file path
+         alt       description for screen readers & Google
+         caption   title shown on hover and in the lightbox
+         category  must match a key in CATEGORIES
+         featured  true = also appears in the hero collage (up to 3 used)
+         cover     true = used as the cover photo on that category's
+                   Session Offerings card (otherwise the first photo
+                   in that category is used)
 
-        cards.forEach(card => {
-          if (filter === 'all' || card.dataset.category === filter) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
+       Order here = order in the gallery.
+       ===================================================================== */
+    const PHOTOS = [
+      { src: 'images/grad-portrait-01.jpg', alt: 'Graduation portrait session with cap and stole', caption: 'Graduation Portrait', category: 'portraits', featured: true, cover: true },
+      { src: 'images/album-studio-01.jpg',  alt: 'Recording artist in studio with prism lighting and headphones', caption: 'Album Cover & Artist Session', category: 'album', featured: true, cover: true },
+      { src: 'images/event-embrace-01.jpg', alt: 'Joyful embrace during evening celebration', caption: 'Milestone Event', category: 'events', featured: true, cover: true },
+      { src: 'images/portrait-02.jpg',      alt: 'Outdoor natural light portrait', caption: 'Portrait Session', category: 'portraits' },
+    ];
+
+    const CATEGORIES = {
+      portraits: 'Portraits',
+      events: 'Events & Birthdays',
+      album: 'Album Covers & Editorial',
+    };
+
+    /* ---------- Helpers ---------- */
+    function makeImg(photo, eager) {
+      const img = new Image();
+      img.src = photo.src;
+      img.alt = photo.alt;
+      img.loading = eager ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      const done = () => img.classList.add('loaded');
+      if (img.complete && img.naturalWidth) done();
+      img.addEventListener('load', done);
+      // A missing file removes its card instead of leaving a broken icon
+      img.addEventListener('error', () => {
+        const holder = img.closest('.photo-card, .frame');
+        if (holder && holder.classList.contains('photo-card')) holder.remove();
+        else img.remove();
+      });
+      return img;
+    }
+
+    /* ---------- Hero collage ---------- */
+    const heroPhotos = PHOTOS.filter(p => p.featured).slice(0, 3);
+    const collage = document.getElementById('hero-collage');
+    if (heroPhotos.length) {
+      collage.classList.add('count-' + heroPhotos.length);
+      heroPhotos.forEach(photo => {
+        const frame = document.createElement('div');
+        frame.className = 'frame';
+        frame.appendChild(makeImg(photo, true));
+        frame.addEventListener('click', () => openLightbox(PHOTOS.indexOf(photo), PHOTOS));
+        collage.appendChild(frame);
+      });
+    } else {
+      collage.remove();
+    }
+
+    /* ---------- Service card covers ---------- */
+    document.querySelectorAll('.service-cover').forEach(slot => {
+      const cat = slot.dataset.category;
+      const photo = PHOTOS.find(p => p.category === cat && p.cover) || PHOTOS.find(p => p.category === cat);
+      if (!photo) { slot.remove(); return; }
+      slot.appendChild(makeImg(photo));
+      slot.addEventListener('click', () => {
+        const set = PHOTOS.filter(p => p.category === cat);
+        openLightbox(set.indexOf(photo), set);
       });
     });
 
-    // Lightbox with Next / Prev
+    /* ---------- Filters + gallery ---------- */
+    const filtersEl = document.getElementById('filters');
+    const gallery = document.getElementById('gallery');
+    const emptyNote = document.getElementById('empty-note');
+    let currentSet = PHOTOS;
+
+    function buildFilters() {
+      const all = [['all', 'All Work']].concat(Object.entries(CATEGORIES));
+      all.forEach(([key, label], i) => {
+        const n = key === 'all' ? PHOTOS.length : PHOTOS.filter(p => p.category === key).length;
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn' + (i === 0 ? ' active' : '');
+        btn.dataset.filter = key;
+        btn.innerHTML = `${label}<span class="count">${n}</span>`;
+        btn.addEventListener('click', () => {
+          filtersEl.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderGallery(key);
+        });
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function renderGallery(filter) {
+      currentSet = filter === 'all' ? PHOTOS : PHOTOS.filter(p => p.category === filter);
+      gallery.innerHTML = '';
+      emptyNote.style.display = currentSet.length ? 'none' : 'block';
+
+      currentSet.forEach((photo, i) => {
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+        card.tabIndex = 0;
+        card.style.animationDelay = (i * 60) + 'ms';
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', 'View ' + photo.caption);
+
+        card.appendChild(makeImg(photo));
+        const cap = document.createElement('div');
+        cap.className = 'photo-caption';
+        cap.innerHTML = '<strong></strong><small></small>';
+        cap.querySelector('strong').textContent = photo.caption;
+        cap.querySelector('small').textContent = CATEGORIES[photo.category] || '';
+        card.appendChild(cap);
+
+        const open = () => openLightbox(i, currentSet);
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+        });
+        gallery.appendChild(card);
+      });
+    }
+
+    buildFilters();
+    renderGallery('all');
+
+    /* ---------- Lightbox ---------- */
     const lightbox = document.getElementById('lightbox');
     const lbImg = document.getElementById('lb-img');
-    let visibleImages = [];
-    let currentIndex = 0;
+    const lbCaption = document.getElementById('lb-caption');
+    const lbCounter = document.getElementById('lb-counter');
+    let lbSet = [];
+    let lbIndex = 0;
+    let lastFocus = null;
 
-    function refreshVisibleImages() {
-      visibleImages = Array.from(document.querySelectorAll('.photo-card:not(.hidden) img'));
+    function openLightbox(index, set) {
+      if (!set.length || index < 0) return;
+      lbSet = set;
+      lbIndex = index;
+      lastFocus = document.activeElement;
+      showCurrent(false);
+      lightbox.classList.add('open');
+      document.body.classList.add('lb-open');
+      document.getElementById('lb-close').focus();
     }
 
-    cards.forEach(card => {
-      card.addEventListener('click', () => {
-        refreshVisibleImages();
-        const img = card.querySelector('img');
-        currentIndex = visibleImages.indexOf(img);
-        lbImg.src = img.src;
-        lightbox.style.display = 'flex';
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.classList.remove('lb-open');
+      if (lastFocus) lastFocus.focus();
+    }
+
+    function showCurrent(animate = true) {
+      const photo = lbSet[lbIndex];
+      const apply = () => {
+        lbImg.src = photo.src;
+        lbImg.alt = photo.alt;
+        lbCaption.textContent = photo.caption;
+        lbCounter.textContent = lbSet.length > 1 ? `${lbIndex + 1} / ${lbSet.length}` : '';
+        lbImg.classList.remove('swapping');
+      };
+      if (animate) { lbImg.classList.add('swapping'); setTimeout(apply, 180); } else apply();
+
+      // Preload neighbours so next/prev feels instant
+      [1, -1].forEach(step => {
+        const n = lbSet[(lbIndex + step + lbSet.length) % lbSet.length];
+        if (n) new Image().src = n.src;
+      });
+      const single = lbSet.length < 2;
+      document.getElementById('lb-prev').style.display = single ? 'none' : '';
+      document.getElementById('lb-next').style.display = single ? 'none' : '';
+    }
+
+    function step(dir) {
+      if (lbSet.length < 2) return;
+      lbIndex = (lbIndex + dir + lbSet.length) % lbSet.length;
+      showCurrent();
+    }
+
+    document.getElementById('lb-prev').onclick = () => step(-1);
+    document.getElementById('lb-next').onclick = () => step(1);
+    document.getElementById('lb-close').onclick = closeLightbox;
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox || e.target.tagName === 'FIGURE') closeLightbox();
+    });
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
+
+    // Swipe on phones
+    let touchX = null;
+    lightbox.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+    lightbox.addEventListener('touchend', e => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+      touchX = null;
+    });
+
+    /* ---------- "Request Availability" pre-selects the session type ---------- */
+    document.querySelectorAll('[data-service]').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('service').value = link.dataset.service;
       });
     });
 
-    function showSlide(step) {
-      currentIndex = (currentIndex + step + visibleImages.length) % visibleImages.length;
-      lbImg.src = visibleImages[currentIndex].src;
-    }
-
-    document.getElementById('lb-prev').onclick = () => showSlide(-1);
-    document.getElementById('lb-next').onclick = () => showSlide(1);
-    document.getElementById('lb-close').onclick = () => lightbox.style.display = 'none';
-    lightbox.addEventListener('click', e => {
-      if (e.target === lightbox) lightbox.style.display = 'none';
-    });
-
-    document.addEventListener('keydown', e => {
-      if (lightbox.style.display !== 'flex') return;
-      if (e.key === 'Escape') lightbox.style.display = 'none';
-      if (e.key === 'ArrowLeft') showSlide(-1);
-      if (e.key === 'ArrowRight') showSlide(1);
-    });
-
-    // Temporary mailto fallback until Web3Forms/Formspree key is added
-    function handleFormSubmit(e) {
+    /* ---------- Form: temporary mailto fallback until Web3Forms/Formspree key is added ---------- */
+    document.getElementById('inquiry-form').addEventListener('submit', e => {
       e.preventDefault();
-      const name = document.getElementById('name').value;
-      const email = document.getElementById('email').value;
-      const service = document.getElementById('service').value;
-      const date = document.getElementById('date').value;
-      const details = document.getElementById('details').value;
-
-      const subject = encodeURIComponent(`Photography Inquiry: ${service} (${name})`);
+      const v = id => document.getElementById(id).value;
+      const subject = encodeURIComponent(`Photography Inquiry: ${v('service')} (${v('name')})`);
       const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nSession Type: ${service}\nPreferred Date: ${date || 'Flexible'}\n\nDetails:\n${details}`
+        `Name: ${v('name')}\nEmail: ${v('email')}\nSession Type: ${v('service')}\nPreferred Date: ${v('date') || 'Flexible'}\n\nDetails:\n${v('details')}`
       );
       window.location.href = `mailto:bookings@jpphotos.info?subject=${subject}&body=${body}`;
-    }
+    });
   </script>
 
 </body>
