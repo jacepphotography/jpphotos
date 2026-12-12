@@ -3,151 +3,701 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jace Pearson Photography</title>
+  <title>Jace Pearson Photography | NYC &amp; Long Island</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0b0b0c;
+      --surface: #141416;
+      --border: #242428;
+      --text: #f3f3f1;
+      --muted: #9a9a9e;
+      --accent: #d4b886;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: #0e0e0e;
-      color: #f4f4f4;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
+
+    /* Navigation */
     header {
-      padding: 4rem 2rem 2rem;
-      text-align: center;
-      max-width: 800px;
-      margin: 0 auto;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 11, 12, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    header h1 {
-      font-size: 2.2rem;
+
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1.15rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      border: 1px solid var(--accent);
+      color: var(--accent) !important;
+      padding: 0.45rem 1rem;
+      border-radius: 2px;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent);
+      color: var(--bg) !important;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5.5rem 2rem 3.5rem;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
       font-weight: 500;
+      line-height: 1.12;
+      margin-bottom: 1.25rem;
     }
-    header p {
-      color: #a0a0a0;
-      margin-top: 0.75rem;
-      font-size: 1rem;
+
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      font-size: 1.02rem;
     }
-    nav {
-      margin-top: 1.5rem;
+
+    /* Filter Tabs */
+    .filters {
       display: flex;
       justify-content: center;
-      gap: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding: 0 1.5rem 2.25rem;
     }
-    nav a {
-      color: #e0e0e0;
-      text-decoration: none;
-      font-size: 0.9rem;
-      letter-spacing: 0.08em;
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.55rem 1.25rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      border-bottom: 1px solid transparent;
-      padding-bottom: 2px;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.2s ease;
     }
-    nav a:hover { border-bottom-color: #fff; }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(212, 184, 134, 0.08);
+    }
+
+    /* Masonry Gallery */
+    .gallery-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 2rem 5rem;
+    }
+
     .gallery {
-      max-width: 1300px;
-      margin: 2rem auto;
-      padding: 0 1.5rem;
       columns: 3 320px;
-      column-gap: 1rem;
+      column-gap: 1.25rem;
     }
-    .gallery img {
+
+    .photo-card {
+      break-inside: avoid;
+      margin-bottom: 1.25rem;
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      background: var(--surface);
+      cursor: zoom-in;
+    }
+
+    .photo-card.hidden {
+      display: none;
+    }
+
+    .photo-card img {
       width: 100%;
       display: block;
-      margin-bottom: 1rem;
-      border-radius: 4px;
-      cursor: zoom-in;
+      transition: transform 0.45s ease, opacity 0.3s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.025);
+      opacity: 0.9;
+    }
+
+    .photo-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 2rem 1rem 0.85rem;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.78), transparent);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      opacity: 0;
       transition: opacity 0.25s ease;
     }
-    .gallery img:hover { opacity: 0.88; }
-    .contact {
-      text-align: center;
-      padding: 4rem 1.5rem;
-      border-top: 1px solid #222;
-      margin-top: 3rem;
+
+    .photo-card:hover .photo-caption {
+      opacity: 1;
     }
-    .contact h2 {
+
+    /* Section Shared */
+    section.block {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 3.25rem;
+    }
+
+    .section-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.3rem;
       font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-size: 1.3rem;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.6rem;
     }
-    .contact p { color: #a0a0a0; margin-bottom: 1.5rem; }
-    .btn {
-      display: inline-block;
-      padding: 0.8rem 1.8rem;
-      border: 1px solid #f4f4f4;
-      color: #f4f4f4;
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2.25rem 2rem;
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-tag {
+      color: var(--accent);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+      display: block;
+    }
+
+    .service-card ul {
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .service-card li {
+      padding: 0.35rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .service-card a {
+      color: var(--text);
       text-decoration: none;
-      font-size: 0.9rem;
-      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      transition: background 0.2s, color 0.2s;
+      border-bottom: 1px solid var(--accent);
+      align-self: flex-start;
+      padding-bottom: 3px;
     }
-    .btn:hover { background: #f4f4f4; color: #0e0e0e; }
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: #666;
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-image {
+      aspect-ratio: 4 / 5;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-copy h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.3rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+
+    /* Booking Form */
+    .contact-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    form {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.85rem 1rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      border-radius: 2px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .submit-btn {
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      padding: 0.95rem 2rem;
+      font-family: inherit;
       font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: opacity 0.2s ease;
     }
+
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
     /* Lightbox */
     #lightbox {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.92);
+      background: rgba(5, 5, 6, 0.95);
+      z-index: 1000;
       justify-content: center;
       align-items: center;
-      z-index: 1000;
       padding: 2rem;
-      cursor: zoom-out;
     }
+
     #lightbox img {
-      max-width: 95%;
-      max-height: 92vh;
-      border-radius: 4px;
+      max-width: 90vw;
+      max-height: 86vh;
+      border-radius: 3px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
     }
+
+    .lb-btn {
+      position: fixed;
+      background: rgba(20, 20, 22, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 44px;
+      height: 44px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    #lb-close { top: 1.5rem; right: 1.5rem; }
+    #lb-prev { left: 1.5rem; top: 50%; transform: translateY(-50%); }
+    #lb-next { right: 1.5rem; top: 50%; transform: translateY(-50%); }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>Jace Pearson</h1>
-    <p>Portraits &bull; Events &bull; Editorial &amp; Album Cover Photography</p>
-    <nav>
-      <a href="#work">Portfolio</a>
-      <a href="#inquire">Book a Shoot</a>
-    </nav>
+    <div class="nav-inner">
+      <a href="#" class="brand">Jace Pearson <span>&bull;</span> Photography</a>
+      <nav>
+        <a href="#work">Portfolio</a>
+        <a href="#services">Sessions</a>
+        <a href="#about">About</a>
+        <a href="#book" class="nav-cta">Inquire</a>
+      </nav>
+    </div>
   </header>
 
-  <main id="work" class="gallery">
-    <!-- Replace src paths with your uploaded files in the images/ folder -->
-    <img src="images/photo1.jpg" alt="Graduation portrait" loading="lazy" onclick="openLightbox(this.src)" />
-    <img src="images/photo2.jpg" alt="Event photography" loading="lazy" onclick="openLightbox(this.src)" />
-    <img src="images/photo3.jpg" alt="Album cover session" loading="lazy" onclick="openLightbox(this.src)" />
-  </main>
+  <section class="hero">
+    <div class="eyebrow">NYC &bull; Queens &bull; Long Island</div>
+    <h1>Portraits, Events &amp; Visual Storytelling</h1>
+    <p>Clean, intentional photography for milestone graduations, private celebrations, and artists building their next release.</p>
+  </section>
 
-  <section id="inquire" class="contact">
-    <h2>Inquiries &amp; Bookings</h2>
-    <p>Available for graduation sessions, private events, and creative portraits in NYC &amp; Long Island.</p>
-    <a class="btn" href="mailto:bookings@jacepearsonphotography.com?subject=Photography%20Inquiry">Get in Touch</a>
+  <!-- Category Filters -->
+  <div id="work" class="filters">
+    <button class="filter-btn active" data-filter="all">All Work</button>
+    <button class="filter-btn" data-filter="portraits">Graduation &amp; Portraits</button>
+    <button class="filter-btn" data-filter="events">Events &amp; Birthdays</button>
+    <button class="filter-btn" data-filter="album">Album Covers &amp; Editorial</button>
+  </div>
+
+  <!-- Portfolio Grid (Swap placeholder URLs for your images/filename.jpg once ready) -->
+  <div class="gallery-wrap">
+    <div class="gallery" id="gallery">
+      <div class="photo-card" data-category="portraits">
+        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80" alt="Graduation portrait session" loading="lazy" />
+        <div class="photo-caption">Graduation Portrait</div>
+      </div>
+      <div class="photo-card" data-category="album">
+        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=80" alt="Artist album cover portrait" loading="lazy" />
+        <div class="photo-caption">Album Cover Session</div>
+      </div>
+      <div class="photo-card" data-category="events">
+        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80" alt="Evening celebration coverage" loading="lazy" />
+        <div class="photo-caption">Milestone Celebration</div>
+      </div>
+      <div class="photo-card" data-category="portraits">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80" alt="Outdoor natural light portrait" loading="lazy" />
+        <div class="photo-caption">Editorial Portrait</div>
+      </div>
+      <div class="photo-card" data-category="album">
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80" alt="Moody studio lighting portrait" loading="lazy" />
+        <div class="photo-caption">Single Artwork</div>
+      </div>
+      <div class="photo-card" data-category="events">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80" alt="Birthday event candid moment" loading="lazy" />
+        <div class="photo-caption">Private Birthday Event</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services" class="block">
+    <div class="section-head">
+      <h2>Session Offerings</h2>
+      <p>Every session includes high-resolution edited digital files delivered via a private online gallery.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div>
+          <span class="service-tag">On-Location</span>
+          <h3>Graduation &amp; Portraits</h3>
+          <ul>
+            <li>60–90 minute campus or NYC location shoot</li>
+            <li>Up to 2 outfit changes</li>
+            <li>25+ professionally retouched high-res images</li>
+            <li>5–7 day gallery turnaround</li>
+          </ul>
+        </div>
+        <a href="#book">Request Availability</a>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <span class="service-tag">Live Coverage</span>
+          <h3>Birthdays &amp; Private Events</h3>
+          <ul>
+            <li>2–4 hours of candid &amp; posed event coverage</li>
+            <li>Off-camera flash lighting for indoor venues</li>
+            <li>Full curated gallery of edited highlights</li>
+            <li>Optional highlight reel video add-on</li>
+          </ul>
+        </div>
+        <a href="#book">Request Availability</a>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <span class="service-tag">Creative Direction</span>
+          <h3>Album Covers &amp; Press</h3>
+          <ul>
+            <li>Concept &amp; lighting plan tailored to your sound</li>
+            <li>Studio strobe or urban night location setup</li>
+            <li>Square cover-ready masters + vertical press crops</li>
+            <li>Fast turnaround for release schedules</li>
+          </ul>
+        </div>
+        <a href="#book">Request Availability</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="block">
+    <div class="about-grid">
+      <div class="about-image">
+        <!-- Replace with your own headshot in images/about.jpg -->
+        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80" alt="Camera gear on location" />
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow">Behind the Lens</div>
+        <h2>Jace Pearson</h2>
+        <p>Based in Queens and working across New York City and Long Island, I focus on crisp lighting, natural expressions, and imagery that feels timeless rather than over-processed.</p>
+        <p>Whether you are celebrating a graduation milestone, hosting a private event, or preparing visuals for an upcoming music release, every shoot is planned around your location, lighting, and creative goals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form -->
+  <section id="book" class="block">
+    <div class="section-head">
+      <h2>Book a Session</h2>
+      <p>Share a few details about your date and vision, and I will follow up within 24 hours.</p>
+    </div>
+    <div class="contact-wrap">
+      <!-- Replace action URL with your Web3Forms or Formspree endpoint when ready -->
+      <form id="inquiry-form" onsubmit="handleFormSubmit(event)">
+        <div class="form-row">
+          <div>
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="Your name" />
+          </div>
+          <div>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="you@example.com" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="service">Session Type</label>
+            <select id="service" name="service">
+              <option value="Graduation / Portraits">Graduation / Portraits</option>
+              <option value="Birthday / Private Event">Birthday / Private Event</option>
+              <option value="Album Cover / Artist Press">Album Cover / Artist Press</option>
+              <option value="Other / Custom Project">Other / Custom Project</option>
+            </select>
+          </div>
+          <div>
+            <label for="date">Preferred Date</label>
+            <input type="date" id="date" name="date" />
+          </div>
+        </div>
+        <div>
+          <label for="details">Location &amp; Vision</label>
+          <textarea id="details" name="details" rows="4" required placeholder="Tell me about the location, vibe, or event timing..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Inquiry</button>
+      </form>
+    </div>
   </section>
 
   <footer>
-    &copy; 2026 Jace Pearson Photography. All rights reserved.
+    &copy; 2026 Jace Pearson Photography &bull; jpphotos.info &bull; Queens &amp; Long Island, NY
   </footer>
 
-  <div id="lightbox" onclick="this.style.display='none'">
-    <img id="lightbox-img" src="" alt="Expanded view" />
+  <!-- Lightbox -->
+  <div id="lightbox">
+    <button class="lb-btn" id="lb-close" aria-label="Close">&times;</button>
+    <button class="lb-btn" id="lb-prev" aria-label="Previous">&#8249;</button>
+    <img id="lb-img" src="" alt="Expanded portfolio image" />
+    <button class="lb-btn" id="lb-next" aria-label="Next">&#8250;</button>
   </div>
 
   <script>
-    function openLightbox(src) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox').style.display = 'flex';
+    // Category Filtering
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.photo-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Lightbox with Next / Prev
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    let visibleImages = [];
+    let currentIndex = 0;
+
+    function refreshVisibleImages() {
+      visibleImages = Array.from(document.querySelectorAll('.photo-card:not(.hidden) img'));
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        refreshVisibleImages();
+        const img = card.querySelector('img');
+        currentIndex = visibleImages.indexOf(img);
+        lbImg.src = img.src;
+        lightbox.style.display = 'flex';
+      });
+    });
+
+    function showSlide(step) {
+      currentIndex = (currentIndex + step + visibleImages.length) % visibleImages.length;
+      lbImg.src = visibleImages[currentIndex].src;
+    }
+
+    document.getElementById('lb-prev').onclick = () => showSlide(-1);
+    document.getElementById('lb-next').onclick = () => showSlide(1);
+    document.getElementById('lb-close').onclick = () => lightbox.style.display = 'none';
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) lightbox.style.display = 'none';
+    });
+
+    document.addEventListener('keydown', e => {
+      if (lightbox.style.display !== 'flex') return;
+      if (e.key === 'Escape') lightbox.style.display = 'none';
+      if (e.key === 'ArrowLeft') showSlide(-1);
+      if (e.key === 'ArrowRight') showSlide(1);
+    });
+
+    // Temporary mailto fallback until Web3Forms/Formspree key is added
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const service = document.getElementById('service').value;
+      const date = document.getElementById('date').value;
+      const details = document.getElementById('details').value;
+
+      const subject = encodeURIComponent(`Photography Inquiry: ${service} (${name})`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nSession Type: ${service}\nPreferred Date: ${date || 'Flexible'}\n\nDetails:\n${details}`
+      );
+      window.location.href = `mailto:bookings@jpphotos.info?subject=${subject}&body=${body}`;
     }
   </script>
 
