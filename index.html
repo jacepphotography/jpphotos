@@ -628,6 +628,7 @@
           <label for="details">Location &amp; Vision</label>
           <textarea id="details" name="details" rows="4" required placeholder="Tell me about the location, vibe, or event timing..."></textarea>
         </div>
+        <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
         <button type="submit" class="btn">Send Inquiry</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
@@ -867,8 +868,8 @@
       });
     });
 
-    /* ---------- Form: Web3Forms submission ---------- */
-    const WEB3FORMS_KEY = '9a68f68c-67fc-4b15-aee1-3dba8ce17eb9';
+    /* ---------- Form: Google Apps Script submission ---------- */
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx-MBuRUrJlqd-Slb1JvjurRAgXfLjuwF4lS-tJiV2SkfytQssNojBQePfUdWJUhN5rIg/exec';
     const form = document.getElementById('inquiry-form');
     const statusEl = document.getElementById('form-status');
 
@@ -879,23 +880,17 @@
       statusEl.textContent = 'Sending inquiry...';
 
       const v = id => document.getElementById(id).value.trim();
-      const payload = {
-        access_key: WEB3FORMS_KEY,
-        subject: `Photography Inquiry: ${v('service')} (${v('name')})`,
-        from_name: 'jpphotos.info Booking Form',
+      const payload = new URLSearchParams({
         name: v('name'),
         email: v('email'),
         service: v('service'),
         preferred_date: v('date') || 'Flexible',
-        message: v('details')
-      };
+        message: v('details'),
+        website: v('website')
+      });
 
       try {
-        const res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(SCRIPT_URL, { method: 'POST', body: payload });
         const data = await res.json();
         if (data.success) {
           statusEl.textContent = 'Inquiry sent. I will follow up within 24 hours.';
