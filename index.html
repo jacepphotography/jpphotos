@@ -20,7 +20,7 @@
       --max: 1320px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       background: var(--bg);
@@ -126,6 +126,7 @@
       transition: opacity 0.2s ease;
     }
     .btn:hover { opacity: 0.9; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .link-line {
       color: var(--text);
       text-decoration: none;
@@ -380,6 +381,12 @@
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
     input[type="date"] { color-scheme: dark; }
+    .form-status {
+      margin-top: 0.25rem;
+      font-size: 0.9rem;
+      color: var(--accent);
+      min-height: 1.4em;
+    }
 
     footer {
       border-top: 1px solid var(--border);
@@ -622,6 +629,7 @@
           <textarea id="details" name="details" rows="4" required placeholder="Tell me about the location, vibe, or event timing..."></textarea>
         </div>
         <button type="submit" class="btn">Send Inquiry</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
@@ -859,15 +867,47 @@
       });
     });
 
-    /* ---------- Form: temporary mailto fallback until Web3Forms/Formspree key is added ---------- */
-    document.getElementById('inquiry-form').addEventListener('submit', e => {
+    /* ---------- Form: Web3Forms submission ---------- */
+    const WEB3FORMS_KEY = '9a68f68c-67fc-4b15-aee1-3dba8ce17eb9';
+    const form = document.getElementById('inquiry-form');
+    const statusEl = document.getElementById('form-status');
+
+    form.addEventListener('submit', async e => {
       e.preventDefault();
-      const v = id => document.getElementById(id).value;
-      const subject = encodeURIComponent(`Photography Inquiry: ${v('service')} (${v('name')})`);
-      const body = encodeURIComponent(
-        `Name: ${v('name')}\nEmail: ${v('email')}\nSession Type: ${v('service')}\nPreferred Date: ${v('date') || 'Flexible'}\n\nDetails:\n${v('details')}`
-      );
-      window.location.href = `mailto:bookings@jpphotos.info?subject=${subject}&body=${body}`;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      statusEl.textContent = 'Sending inquiry...';
+
+      const v = id => document.getElementById(id).value.trim();
+      const payload = {
+        access_key: WEB3FORMS_KEY,
+        subject: `Photography Inquiry: ${v('service')} (${v('name')})`,
+        from_name: 'jpphotos.info Booking Form',
+        name: v('name'),
+        email: v('email'),
+        service: v('service'),
+        preferred_date: v('date') || 'Flexible',
+        message: v('details')
+      };
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          statusEl.textContent = 'Inquiry sent. I will follow up within 24 hours.';
+          form.reset();
+        } else {
+          statusEl.textContent = 'Could not send right now. Email bookings@jpphotos.info directly.';
+        }
+      } catch {
+        statusEl.textContent = 'Network error. Email bookings@jpphotos.info directly.';
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
   </script>
 
